@@ -5,7 +5,6 @@ const ProgressRing = ({ value = 0, color = 'primary', size = 120, strokeWidth = 
   const circumference = 2 * Math.PI * radius;
   const offset = circumference - (value / 100) * circumference;
   const fillColor = color === 'primary' ? '#ff8c32' : '#4de082';
-  const glowColor = color === 'primary' ? 'rgba(255,140,50,0.6)' : 'rgba(77,224,130,0.6)';
   const uid = React.useId().replace(/:/g, '');
 
   return (

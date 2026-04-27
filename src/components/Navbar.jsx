@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import Button from './Button';
 
 const NAV_LINKS = [
   { label: 'Dashboard', href: '#dashboard' },
