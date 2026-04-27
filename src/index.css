@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface text-on-surface font-body antialiased;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display text-on-surface;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}
+
+@layer components {
+  .glass {
+    background: rgba(40, 29, 23, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(245, 239, 230, 0.08);
+  }
+
+  .card-base {
+    @apply bg-surface-container rounded-app-lg border border-outline-variant shadow-card;
+  }
+
+  .card-elevated {
+    @apply bg-surface-high rounded-app-lg border border-outline-variant shadow-card hover:bg-surface-highest transition-colors duration-200;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-app-full font-body font-semibold text-on-primary bg-primary-container border-0 cursor-pointer transition-all duration-200;
+    &:hover {
+      box-shadow: 0 0 24px rgba(255, 140, 50, 0.5);
+      transform: scale(1.02);
+    }
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-app-full font-body font-semibold text-cream bg-transparent cursor-pointer transition-all duration-200;
+    border: 1.5px solid rgba(245, 239, 230, 0.3);
+    &:hover {
+      border-color: rgba(245, 239, 230, 0.7);
+      background: rgba(245, 239, 230, 0.05);
+    }
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-app-md font-body font-medium text-on-surface-variant bg-transparent border-0 cursor-pointer transition-all duration-200;
+    &:hover {
+      @apply text-on-surface;
+      background: rgba(245, 239, 230, 0.06);
+    }
+  }
+
+  .chip-primary {
+    @apply inline-flex items-center px-3 py-1 text-xs font-semibold font-body tracking-wide rounded-app-full;
+    background: rgba(255, 140, 50, 0.12);
+    color: #ffb787;
+    border: 1px solid rgba(255, 140, 50, 0.25);
+  }
+
+  .chip-secondary {
+    @apply inline-flex items-center px-3 py-1 text-xs font-semibold font-body tracking-wide rounded-app-full;
+    background: rgba(77, 224, 130, 0.12);
+    color: #4de082;
+    border: 1px solid rgba(77, 224, 130, 0.25);
+  }
+
+  .chip-neutral {
+    @apply inline-flex items-center px-3 py-1 text-xs font-semibold font-body tracking-wide rounded-app-full;
+    background: rgba(245, 239, 230, 0.08);
+    color: #ddc1b1;
+    border: 1px solid rgba(245, 239, 230, 0.12);
+  }
+
+  .section-label {
+    @apply text-xs font-semibold uppercase tracking-widest font-body mb-3;
+  }
+
+  .section-heading {
+    @apply font-display font-bold text-4xl text-on-surface tracking-tight;
+  }
+
+  .section-subtext {
+    @apply text-on-surface-variant text-lg font-body mt-3 max-w-xl;
+  }
+}
